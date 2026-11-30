@@ -513,7 +513,7 @@ body {
 ================================================== */
 
 #horizontal-scroll {
-    width: 100%;
+    width: calc(100% - 7px);
     height: 15px;
     min-height: 15px;
     display: none;
@@ -521,6 +521,9 @@ body {
     box-sizing: border-box;
     background: #FCFCFC;
     padding: 3px 4px;
+    margin-left: 3px;
+    margin-right: 4px;
+    margin-top: 4px;
 }
 
 #horizontal-scroll.active {
@@ -600,34 +603,33 @@ body {
 
 
 /* ==================================================
-   20. MOBILE RESPONSIVE
+   21. TABLET RESPONSIVE
+   629px - 992px
 ================================================== */
 
-@media (max-width: 600px) {
-
+@media (max-width: 992px) {
     html,
     body {
         height: auto;
         min-height: 100%;
         overflow-x: hidden;
         overflow-y: auto;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
     }
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar {
+        display: none;
+    }
+    /* MAIN LAYOUT */
+
+    /* MAIN LAYOUT */
 
     #game-container {
         height: auto;
         min-height: 100dvh;
         overflow: visible;
     }
-
-
-    /* HEADER */
-
-    #top-header {
-        padding: 0 9px;
-    }
-
-
-    /* MAIN LAYOUT */
 
     #main-layout {
         display: flex;
@@ -636,7 +638,6 @@ body {
         height: auto;
         min-height: 0;
         overflow: visible;
-        padding-bottom: 8px;
     }
 
 
@@ -650,7 +651,6 @@ body {
         height: auto;
         min-height: 0;
         margin: 0;
-        margin-bottom: 0;
         overflow: visible;
     }
 
@@ -658,6 +658,9 @@ body {
     /* PLANE LAYOUT */
 
     #plane-layout {
+        position: relative;
+        display: flex;
+        flex-direction: column;
         flex: 0 0 auto;
         width: auto;
         height: auto;
@@ -678,25 +681,17 @@ body {
     /* PLANE ANIMATION */
 
     #plane-animation-layout {
-        flex: 0 0 263px;
-        height: 263px;
-        min-height: 263px;
-        border-radius: 12px;
+        flex: 0 0 200px;
+        height: 200px;
+        min-height: 200px;
     }
 
 
-    /* MULTIPLIER */
-
-    #multiplier {
-        font-size: clamp(30px, 7vw, 45px);
-    }
-
-
-    /* BET 1 ABOVE BET 2 */
+    /* BET 1 + BET 2 SIDE BY SIDE */
 
     #plane-bottom-layout {
         display: flex !important;
-        flex-direction: column !important;
+        flex-direction: row !important;
         flex-wrap: nowrap !important;
         align-items: stretch !important;
         width: 100% !important;
@@ -704,33 +699,34 @@ body {
         min-height: 0 !important;
         flex: 0 0 auto !important;
         gap: 4px !important;
-       margin-top: 4px !important;
+        margin-top: 4px !important;
         padding: 0 !important;
     }
 
     #bottom-left-layout {
         order: 1 !important;
         position: relative !important;
-        width: 100% !important;
+        width: 50% !important;
         min-width: 0 !important;
         height: auto !important;
         min-height: 0 !important;
-        flex: 0 0 auto !important;
+        flex: 1 1 0 !important;
         margin: 0 !important;
     }
 
     #bottom-right-layout {
         order: 2 !important;
         position: relative !important;
-        width: 100% !important;
+        width: 50% !important;
         min-width: 0 !important;
         height: auto !important;
         min-height: 0 !important;
-        flex: 0 0 auto !important;
+        flex: 1 1 0 !important;
+        margin: 0 !important;
     }
 
 
-    /* PREVIOUS HISTORY */
+    /* PREVIOUS HISTORY BELOW PLANE PARENT */
 
     #previous-history {
         order: 2;
@@ -739,12 +735,30 @@ body {
         width: auto;
         height: 610px;
         min-width: 0;
-        margin: 4px 4px 0 4px;
+        margin: 4px;
         display: flex;
     }
+    #popup-parent {
+        left: 0;
+        right: 0;
+        margin-left: auto;
+        margin-right: auto;
+    }
 
+}
 
-    /* HORIZONTAL SCROLL HIDE */
+@media (max-width: 640px) {
+
+    #plane-bottom-layout {
+        flex-direction: column !important;
+        flex-wrap: nowrap !important;
+    }
+
+    #bottom-left-layout,
+    #bottom-right-layout {
+        width: 100% !important;
+        flex: 0 0 auto !important;
+    }
 
     #horizontal-scroll {
         display: none !important;

@@ -815,9 +815,18 @@ if (!result.success) {
             }
 
         } else {
-            showBetButton();
-            unlockAmountLayout();
-        }
+
+    if (pendingBet) {
+        // পরবর্তী Round-এর জন্য Bet অপেক্ষায় থাকবে
+        showWaitingButton();
+
+    } else {
+        // কোনো Pending Bet না থাকলে স্বাভাবিক অবস্থায় ফিরবে
+        showBetButton();
+        unlockAmountLayout();
+    }
+
+}
 
         console.log("BET 1: READY FOR NEXT ROUND");
     });

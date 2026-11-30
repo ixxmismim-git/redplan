@@ -839,12 +839,15 @@
             }
 
         } else {
-            showBetButton();
-            unlockAmountLayout();
+            // Pending Bet থাকলে Waiting Layout থাকবে
+            if (pendingBet) {
+                showWaitingButton();
+            } else {
+                showBetButton();
+                unlockAmountLayout();
+            }
         }
-
-        console.log("BET 2: READY FOR NEXT ROUND");
-
+        
     });
 
 
