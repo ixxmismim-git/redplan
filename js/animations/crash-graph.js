@@ -93,7 +93,7 @@
         );
     }
 
-    function getPlaneYForTopGap(gap = 2) {
+    function getPlaneYForTopGap(gap = 1) {
         return (
             gap +
             BODY_HEIGHT / 2 -
@@ -391,7 +391,7 @@
                     moveProgress = 1;
 
                     firstEndX = getPlaneXForRightGap(0.06);
-                    firstEndY = getPlaneYForTopGap(2);
+                    firstEndY = getPlaneYForTopGap(1);
 
                     state = 1;
                     secondProgress = 0;
@@ -407,7 +407,7 @@
                 const startY = height + 1;
 
                 const targetX = getPlaneXForRightGap(0.06);
-                const targetY = getPlaneYForTopGap(2);
+                const targetY = getPlaneYForTopGap(1);
 
                 planeX = startX + t * (targetX - startX);
                 planeY = startY + t * (targetY - startY);
@@ -440,7 +440,7 @@
 
         // Starting position: 6% right gap, 2px top gap
         const point1X = getPlaneXForRightGap(0.06);
-        const point1Y = getPlaneYForTopGap(2);
+        const point1Y = getPlaneYForTopGap(1);
 
         // Ending position: move right and down
         const point2X = getPlaneXForRightGap(0.01);
