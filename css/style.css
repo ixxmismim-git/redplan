@@ -41,14 +41,18 @@ body {
 ================================================== */
 
 #top-header {
+    position: sticky;
+    top: 0;
     width: 100%;
     height: 40px;
     min-height: 40px;
+    flex-shrink: 0;
     padding: 0 8px;
     background: #1b1c1d;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    z-index: 99999;
     -webkit-user-select: none !important;
     user-select: none !important;
     -webkit-tap-highlight-color: transparent;
@@ -221,6 +225,7 @@ body {
 #plane-animation-layout {
     position: relative;
     width: 100%;
+     container-type: size;
     flex: 1;
     min-height: 0;
     overflow: hidden;
@@ -272,7 +277,7 @@ body {
     display: flex;
     color: #ffffff;
     font-family: 'Inter', sans-serif;
-    font-size: 90px;
+    font-size: 100px;
     font-weight: 800;
     white-space: nowrap;
     transition: color 0.2s ease;
@@ -300,6 +305,119 @@ body {
     font-weight: 400;
     white-space: nowrap;
 }
+
+
+
+
+
+
+/* ==============================
+   PROGRESS LAYOUT
+============================== */
+
+#progressLayout {
+    position: absolute;
+    z-index: 20;
+    top: 49%;
+    left: 51%;
+    transform: translate(-50%, -50%);
+
+    width: max(175px, 78cqh);
+    height: auto;
+
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+    overflow: visible;
+}
+
+/* TOP IMAGE 1 */
+
+.progress-top-images {
+    width: 99%;
+}
+
+.progress-top-images img {
+    display: block;
+    width: 99%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* TOP IMAGE 2 */
+
+.progress-top-images2 {
+    width: 100%;
+    margin-top: 2px;
+}
+
+.progress-top-images2 img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* PROGRESS BAR */
+
+.progress-bar-container {
+    position: relative;
+    display: block;
+    width: 70%;
+    height: 4px;
+    margin: 15px auto 0;
+
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+#progressBar {
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    background: #f10d3e;
+    border-radius: 5px;
+
+    transition: width 8s linear;
+}
+
+/* BOTTOM IMAGE */
+
+.progress-bottom-image {
+    width: 100%;
+}
+
+.progress-bottom-image img {
+    display: block;
+    width: 40%;
+    height: auto;
+    margin: 15px auto 0;
+
+    object-fit: contain;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /* ==================================================
@@ -602,6 +720,50 @@ body {
 }
 
 
+@container (max-height: 280px) {
+
+    .progress-top-images {
+        width: 90%;
+    }
+
+    .progress-top-images img {
+        width: 99%;
+    }
+
+    .progress-top-images2 {
+        width: 90%;
+    }
+
+    .progress-top-images2 img {
+        width: 100%;
+    }
+
+    .progress-bar-container {
+        width: 115%;
+        max-width: none;
+        flex-shrink: 0;
+        align-self: center;
+        margin: 13px 0 0;
+        left: auto;
+        transform: none;
+    }
+
+    .progress-bottom-image img {
+        width: 60%;
+        margin: 9px auto 0;
+    }
+    
+     #multiplier {
+        font-size: 65px;
+        font-weight: 600;
+    }
+
+    #flewAway {
+        font-size: 25px;
+        transform: translate(-50%, -50px);
+    }
+
+}
 
 /* ==================================================
    21. TABLET RESPONSIVE
@@ -609,27 +771,74 @@ body {
 ================================================== */
 
 @media (max-width: 992px) {
+  
     html,
     body {
-        height: auto;
+        height: 100%;
         min-height: 100%;
+        overflow: hidden;
+    }
+
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar {
+        display: none;
+    }
+    .progress-top-images {
+        width: 90%;
+    }
+
+    .progress-top-images img {
+        width: 99%;
+    }
+
+    .progress-top-images2 {
+        width: 90%;
+    }
+
+    .progress-top-images2 img {
+        width: 100%;
+    }
+
+    .progress-bar-container {
+        width: 115%;
+        max-width: none;
+        flex-shrink: 0;
+        align-self: center;
+        margin: 13px 0 0;
+        left: auto;
+        transform: none;
+    }
+
+    .progress-bottom-image img {
+        width: 60%;
+        margin: 9px auto 0;
+    }
+    
+     #multiplier {
+        font-size: 65px;
+        font-weight: 600;
+    }
+
+    #flewAway {
+        font-size: 25px;
+        transform: translate(-50%, -50px);
+    }
+    
+
+
+    /* MAIN LAYOUT */
+
+    #game-container {
+        height: 100dvh;
+        min-height: 0;
         overflow-x: hidden;
         overflow-y: auto;
         scrollbar-width: none;
         -ms-overflow-style: none;
     }
-    html::-webkit-scrollbar,
-    body::-webkit-scrollbar {
+
+    #game-container::-webkit-scrollbar {
         display: none;
-    }
-    /* MAIN LAYOUT */
-
-    /* MAIN LAYOUT */
-
-    #game-container {
-        height: auto;
-        min-height: 100dvh;
-        overflow: visible;
     }
 
     #main-layout {
@@ -639,6 +848,13 @@ body {
         height: auto;
         min-height: 0;
         overflow: visible;
+    }
+
+    #top-header {
+        position: sticky;
+        top: 0;
+        z-index: 9999;
+        flex-shrink: 0;
     }
 
 
@@ -764,5 +980,18 @@ body {
     #horizontal-scroll {
         display: none !important;
     }
+
+}
+@media (max-width: 500px) {
+
+
+    /* PLANE ANIMATION */
+
+    #plane-animation-layout {
+        flex: 0 0 255px;
+        height: 255px;
+        min-height: 255px;
+    }
+
 
 }

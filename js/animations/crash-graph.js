@@ -112,8 +112,8 @@
         height = rect.height;
 
         SCREEN_SCALE =
-            window.innerWidth <= 640 ? 0.65 :
-            window.innerWidth <= 992 ? 0.85 :
+            window.innerWidth <= 640 ? 0.67 :
+            window.innerWidth <= 992 ? 0.88 :
             1;
 
         BODY_WIDTH = 210 * SCREEN_SCALE;
@@ -184,7 +184,7 @@
         );
 
         ctx.strokeStyle = LINE_COLOR;
-        ctx.lineWidth = 4.5;
+        ctx.lineWidth = 4;
         ctx.lineCap = "round";
         ctx.lineJoin = "round";
         ctx.stroke();

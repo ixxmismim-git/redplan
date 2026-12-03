@@ -58,9 +58,7 @@ class LightingBackground {
 
         const centerX = this.width * 0.50;
         const centerY = this.height * 0.50;
-
         const radius = this.width * 0.43;
-
         const { r, g, b } = this.nextColor;
         
 
@@ -96,7 +94,29 @@ glow.addColorStop(
         ctx.save();
 
         ctx.translate(centerX, centerY);
-        ctx.scale(1.2, 0.50);
+
+        let scaleX = 1.2;
+        let scaleY;
+
+        if (this.width <= 499) {
+            scaleX = 1.3;
+            scaleY = 0.60;
+        } else if (this.width <= 640) {
+            scaleX = 1.25;
+            scaleY = 0.48;
+        } else if (this.width <= 750) {
+            scaleX = 1.25;
+            scaleY = 0.47;
+        } else if (this.width <= 992) {
+            scaleX = 1.25;
+            scaleY = 0.46;
+        } else {
+            scaleX = 1.2;
+            scaleY = 0.44;
+        }
+
+        ctx.scale(scaleX, scaleY);
+
         ctx.translate(-centerX, -centerY);
         const outerGlow = ctx.createRadialGradient(
     centerX,

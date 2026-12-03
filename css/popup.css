@@ -4,7 +4,7 @@
 
 #popup-parent {
     position: fixed;
-    overflow: hidden;
+    overflow: visible;
 
     width: calc(100% - 32px);
     max-width: 340px;
@@ -24,6 +24,15 @@
     padding-top: 11px;
 
     box-sizing: border-box;
+
+    /* গুরুত্বপূর্ণ */
+    pointer-events: none;
+}
+/* Popup যেগুলোতে interaction দরকার */
+#cashoutPopupLayout,
+#noBalancePopupStack,
+#noBalancePopup {
+    pointer-events: auto;
 }
 #pxLine {
     position: absolute;
