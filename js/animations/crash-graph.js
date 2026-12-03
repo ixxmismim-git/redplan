@@ -112,7 +112,7 @@
         height = rect.height;
 
         SCREEN_SCALE =
-            window.innerWidth <= 640 ? 0.68 :
+            window.innerWidth <= 640 ? 0.65 :
             window.innerWidth <= 992 ? 0.85 :
             1;
 
@@ -413,43 +413,46 @@
                 planeY = startY + t * (targetY - startY);
             }
 
-            // ===========================
-            // SECOND ANIMATION
-            // ===========================
-            else if (state === 1) {
-                const frameStep = delta / 16;
+// ===============================
+// SECOND ANIMATION
+// RIGHT + BOTTOM MOVEMENT
+// INFINITE LOOP
+// ===============================
 
-                if (!reverse) {
-                    secondProgress += 0.0047 * frameStep;
+    else if (state === 1) {
+        const frameStep = delta / 16;
 
-                    if (secondProgress >= 1) {
-                        secondProgress = 1;
-                        reverse = true;
-                    }
-                } else {
-                    secondProgress -= 0.0047 * frameStep;
+        if (!reverse) {
+            secondProgress += 0.0047 * frameStep;
 
-                    if (secondProgress <= 0) {
-                        secondProgress = 0;
-                        reverse = false;
-                    }
-                }
-
-                // Starting position: 6% right gap, 2px top gap
-                const point1X = getPlaneXForRightGap(0.06);
-                const point1Y = getPlaneYForTopGap(2);
-
-                // Ending position: move right and down
-                const point2X = getPlaneXForRightGap(0.01);
-                const point2Y = height * 35 + BODY_HEIGHT / 2 - planeOffsetY;
-                const t = 1 - Math.pow(
-                    1 - secondProgress,
-                    1.75
-                );
-
-                planeX = point1X + t * (point2X - point1X);
-                planeY = point1Y + t * (point2Y - point1Y);
+            if (secondProgress >= 1) {
+                secondProgress = 1;
+                reverse = true;
             }
+        } else {
+            secondProgress -= 0.0047 * frameStep;
+
+            if (secondProgress <= 0) {
+                secondProgress = 0;
+                reverse = false;
+            }
+        }
+
+        // Starting position: 6% right gap, 2px top gap
+        const point1X = getPlaneXForRightGap(0.06);
+        const point1Y = getPlaneYForTopGap(2);
+
+        // Ending position: move right and down
+        const point2X = getPlaneXForRightGap(0.01);
+        const point2Y = height * 0.35 + BODY_HEIGHT / 2 - planeOffsetY;
+        const t = 1 - Math.pow(
+            1 - secondProgress,
+            1.75
+        );
+
+        planeX = point1X + t * (point2X - point1X);
+        planeY = point1Y + t * (point2Y - point1Y);
+    }
         }
 
         draw();
