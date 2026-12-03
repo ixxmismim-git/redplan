@@ -1,4 +1,3 @@
-
 (() => {
     const canvas = document.getElementById("crashCanvas");
 
@@ -25,16 +24,18 @@
     // PLANE SIZE
     // ===============================
 
-    const BODY_WIDTH = 210;
-    const BODY_HEIGHT = 130;
-
-    const PROP_WIDTH = 8;
-    const PROP_HEIGHT = 29;
-
     const SIZE_RATIO = 210 / 420;
 
-    const planeOffsetX = 100 * SIZE_RATIO;
-    const planeOffsetY = -50 * SIZE_RATIO;
+    let SCREEN_SCALE = 1;
+
+    let BODY_WIDTH = 210;
+    let BODY_HEIGHT = 130;
+
+    let PROP_WIDTH = 8;
+    let PROP_HEIGHT = 29;
+
+    let planeOffsetX = 100 * SIZE_RATIO;
+    let planeOffsetY = -50 * SIZE_RATIO;
 
     // ===============================
     // ANIMATION VARIABLES
@@ -65,7 +66,6 @@
     let stopScale = 1;
     let stopAlpha = 1;
 
-    // Plane visibility
     let planeVisible = true;
 
     let animationFrame = null;
@@ -79,6 +79,29 @@
     const FILL_COLOR = "rgba(225, 6, 6, 0.45)";
 
     // ===============================
+    // RESPONSIVE PLANE POSITION
+    // ===============================
+
+    function getPlaneXForRightGap(gapRatio) {
+        const rightGap = width * gapRatio;
+
+        return (
+            width -
+            rightGap -
+            BODY_WIDTH / 2 -
+            planeOffsetX
+        );
+    }
+
+    function getPlaneYForTopGap(gap = 2) {
+        return (
+            gap +
+            BODY_HEIGHT / 2 -
+            planeOffsetY
+        );
+    }
+
+    // ===============================
     // RESIZE CANVAS
     // ===============================
 
@@ -87,6 +110,20 @@
 
         width = rect.width;
         height = rect.height;
+
+        SCREEN_SCALE =
+            window.innerWidth <= 640 ? 0.68 :
+            window.innerWidth <= 992 ? 0.85 :
+            1;
+
+        BODY_WIDTH = 210 * SCREEN_SCALE;
+        BODY_HEIGHT = 130 * SCREEN_SCALE;
+
+        PROP_WIDTH = 8 * SCREEN_SCALE;
+        PROP_HEIGHT = 29 * SCREEN_SCALE;
+
+        planeOffsetX = 100 * SIZE_RATIO * SCREEN_SCALE;
+        planeOffsetY = -50 * SIZE_RATIO * SCREEN_SCALE;
 
         dpr = window.devicePixelRatio || 1;
 
@@ -106,7 +143,6 @@
     // ===============================
     // PROPELLER ANIMATION
     // ALWAYS RUNNING
-    // 250ms forward + 250ms reverse
     // ===============================
 
     function updatePropeller(time) {
@@ -147,14 +183,12 @@
             planeY
         );
 
-        // Graph line
         ctx.strokeStyle = LINE_COLOR;
         ctx.lineWidth = 4.5;
         ctx.lineCap = "round";
         ctx.lineJoin = "round";
         ctx.stroke();
 
-        // Graph fill
         ctx.lineTo(planeX, startY);
         ctx.lineTo(startX, startY);
         ctx.closePath();
@@ -171,6 +205,7 @@
         if (!image.complete || !image.naturalWidth) return;
 
         const pivotX = x + PROP_WIDTH / 2;
+
         const pivotY = pivotAtBottom
             ? y + PROP_HEIGHT
             : y;
@@ -197,7 +232,6 @@
     // ===============================
 
     function drawPlane() {
-
         if (!planeVisible) return;
 
         if (
@@ -219,7 +253,6 @@
 
         ctx.save();
 
-        // Stop animation scale and fade
         ctx.globalAlpha = stopAlpha;
 
         ctx.translate(planeX, planeY);
@@ -236,8 +269,11 @@
         );
 
         // Left propeller
-        const leftX = bodyX + 308.8 * SIZE_RATIO;
-        const leftY = bodyY + 49.1 * SIZE_RATIO;
+        const leftX =
+            bodyX + 308.8 * SIZE_RATIO * SCREEN_SCALE;
+
+        const leftY =
+            bodyY + 49.1 * SIZE_RATIO * SCREEN_SCALE;
 
         drawPropeller(
             leftPropellerImage,
@@ -248,8 +284,11 @@
         );
 
         // Right propeller
-        const rightX = bodyX + 314.8 * SIZE_RATIO;
-        const rightY = bodyY + 125.1 * SIZE_RATIO;
+        const rightX =
+            bodyX + 314.8 * SIZE_RATIO * SCREEN_SCALE;
+
+        const rightY =
+            bodyY + 125.1 * SIZE_RATIO * SCREEN_SCALE;
 
         drawPropeller(
             rightPropellerImage,
@@ -275,21 +314,15 @@
 
     // ===============================
     // MAIN ANIMATION
-    // PROPELLER LOOP NEVER STOPS
     // ===============================
 
     function animate(time) {
-
         if (!lastFrameTime) {
             lastFrameTime = time;
         }
 
         const delta = Math.min(time - lastFrameTime, 50);
         lastFrameTime = time;
-
-        // ===========================
-        // PROPELLER ALWAYS ANIMATES
-        // ===========================
 
         updatePropeller(time);
 
@@ -298,7 +331,6 @@
         // ===========================
 
         if (isStopping) {
-
             stopProgress += delta / 2000;
 
             if (stopProgress >= 1) {
@@ -308,6 +340,7 @@
             const t = stopProgress;
             const ease = 1 - Math.pow(1 - t, 3);
 
+            // Crash হলে আগের মতোই বাইরে চলে যাবে
             const targetX = width + 180;
             const targetY = 10;
 
@@ -322,13 +355,11 @@
             stopAlpha = Math.max(0, 1 - ease);
 
             if (stopProgress >= 1) {
-
                 isStopping = false;
 
                 stopScale = 1;
                 stopAlpha = 1;
 
-                // Plane disappears, but Canvas loop continues
                 planeVisible = false;
 
                 draw();
@@ -345,7 +376,6 @@
 
         // ===========================
         // PLANE MOVEMENT
-        // Android CrashGraphView Logic
         // ===========================
 
         if (startGraphAnimation) {
@@ -355,24 +385,19 @@
             // ===========================
 
             if (state === 0) {
-
                 moveProgress += delta * 0.002 / 16;
 
                 if (moveProgress >= 1) {
-
                     moveProgress = 1;
 
-                    // First Animation-এর শেষ অবস্থান
-                    firstEndX = width - 220;
-                    firstEndY = height - height * 0.82;
+                    firstEndX = getPlaneXForRightGap(0.06);
+                    firstEndY = getPlaneYForTopGap(2);
 
-                    // First শেষ, Second শুরু
                     state = 1;
                     secondProgress = 0;
                     reverse = false;
                 }
 
-                // Smooth ease-out
                 const t = 1 - Math.pow(
                     1 - moveProgress,
                     1.75
@@ -381,8 +406,8 @@
                 const startX = 8;
                 const startY = height + 1;
 
-                const targetX = width - 220;
-                const targetY = height - height * 0.833;
+                const targetX = getPlaneXForRightGap(0.06);
+                const targetY = getPlaneYForTopGap(2);
 
                 planeX = startX + t * (targetX - startX);
                 planeY = startY + t * (targetY - startY);
@@ -390,24 +415,18 @@
 
             // ===========================
             // SECOND ANIMATION
-            // Smooth Up-Down + Left-Right
             // ===========================
-
             else if (state === 1) {
-
                 const frameStep = delta / 16;
 
                 if (!reverse) {
-
                     secondProgress += 0.0047 * frameStep;
 
                     if (secondProgress >= 1) {
                         secondProgress = 1;
                         reverse = true;
                     }
-
                 } else {
-
                     secondProgress -= 0.0047 * frameStep;
 
                     if (secondProgress <= 0) {
@@ -416,18 +435,18 @@
                     }
                 }
 
-                // প্রথম অবস্থান
-                const point1X = width - 220;
-                const point1Y = height - height * 0.833;
+                // Starting position: 6% right gap, 2px top gap
+                const point1X = getPlaneXForRightGap(0.06);
+                const point1Y = getPlaneYForTopGap(2);
 
-                // দ্বিতীয় অবস্থান
-                const point2X = width - 130;
-                const point2Y = height - height * 0.5;
+                // Ending position: move right and down
+                const point2X = getPlaneXForRightGap(0.01);
+                const point2Y = height * 35 + BODY_HEIGHT / 2 - planeOffsetY;
+                const t = 1 - Math.pow(
+                    1 - secondProgress,
+                    1.75
+                );
 
-                // Android-এর মতো একই Smooth movement
-                const t = 1 - Math.pow(1 - secondProgress, 1.75);
-
-                // Plane movement
                 planeX = point1X + t * (point2X - point1X);
                 planeY = point1Y + t * (point2Y - point1Y);
             }
@@ -435,7 +454,6 @@
 
         draw();
 
-        // Animation loop always continues
         animationFrame = requestAnimationFrame(animate);
     }
 
@@ -444,8 +462,6 @@
     // ===============================
 
     function startAnimation() {
-
-        // Already running হলে নতুন Loop তৈরি হবে না
         if (animationFrame !== null) return;
 
         lastFrameTime = 0;
@@ -454,12 +470,9 @@
 
     // ===============================
     // PREPARE PLANE
-    // Plane visible, but does not fly
-    // Propeller keeps rotating
     // ===============================
 
     function preparePlane() {
-
         canvas.style.display = "block";
 
         isStopping = false;
@@ -488,17 +501,14 @@
 
         draw();
 
-        // Propeller animation continues
         startAnimation();
     }
 
     // ===============================
     // RESET PLANE
-    // Reset and prepare for flight
     // ===============================
 
     function resetPlane() {
-
         preparePlane();
 
         startGraphAnimation = true;
@@ -513,11 +523,9 @@
 
     // ===============================
     // RESTORE ANIMATION
-    // START NEW ROUND
     // ===============================
 
     function restoreAnimation() {
-
         resetPlane();
 
         startGraphAnimation = true;
@@ -536,7 +544,6 @@
     // ===============================
 
     function stopAnimation() {
-
         startGraphAnimation = false;
 
         isStopping = true;
@@ -551,7 +558,6 @@
             window.multiplierAnimation.crash();
         }
 
-        // Do not stop the animation loop
         startAnimation();
     }
 
@@ -560,7 +566,6 @@
     // ===============================
 
     function initialize() {
-
         resizeCanvas();
 
         planeX = 10;
@@ -571,7 +576,6 @@
 
         draw();
 
-        // Start permanent propeller animation loop
         startAnimation();
     }
 
@@ -588,9 +592,7 @@
     ];
 
     images.forEach(image => {
-
         image.onload = () => {
-
             loadedImages++;
 
             if (loadedImages === images.length) {
