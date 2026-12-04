@@ -99,8 +99,8 @@ glow.addColorStop(
         let scaleY;
 
         if (this.width <= 499) {
-            scaleX = 1.45;
-            scaleY = .95;
+            scaleX = 1.4;
+            scaleY = .85;
         } else if (this.width <= 640) {
             scaleX = 1.25;
             scaleY = 0.48;
