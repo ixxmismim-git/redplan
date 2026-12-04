@@ -73,17 +73,17 @@ class LightingBackground {
 
 glow.addColorStop(
     0.0,
-    `rgba(${r}, ${g}, ${b}, ${150 / 255})`
+    `rgba(${r}, ${g}, ${b}, ${135 / 255})`
 );
 
 glow.addColorStop(
     0.25,
-    `rgba(${r}, ${g}, ${b}, ${100 / 255})`
+    `rgba(${r}, ${g}, ${b}, ${80 / 255})`
 );
 
 glow.addColorStop(
     0.55,
-    `rgba(${r}, ${g}, ${b}, ${50 / 255})`
+    `rgba(${r}, ${g}, ${b}, ${40 / 255})`
 );
 
 glow.addColorStop(
@@ -99,8 +99,8 @@ glow.addColorStop(
         let scaleY;
 
         if (this.width <= 499) {
-            scaleX = 1.3;
-            scaleY = 0.60;
+            scaleX = 1.45;
+            scaleY = .95;
         } else if (this.width <= 640) {
             scaleX = 1.25;
             scaleY = 0.48;

@@ -4,28 +4,24 @@
 
 #popup-parent {
     position: fixed;
-    overflow: visible;
+    overflow: hidden;
 
     width: calc(100% - 32px);
     max-width: 340px;
 
     height: 180px;
 
-    top: 0;
+    top: 11px;
     left: 0;
     right: 0;
-    bottom: 0;
+    bottom: auto;
 
     margin-left: auto;
     margin-right: auto;
 
     z-index: 999999;
     display: block;
-    padding-top: 11px;
-
     box-sizing: border-box;
-
-    /* গুরুত্বপূর্ণ */
     pointer-events: none;
 }
 /* Popup যেগুলোতে interaction দরকার */
@@ -34,7 +30,7 @@
 #noBalancePopup {
     pointer-events: auto;
 }
-#pxLine {
+/* #pxLine {
     position: absolute;
     top: 0;
     left: 0;
@@ -43,7 +39,7 @@
     z-index: 999;
     background-color: #1b1c1d;
     pointer-events: none;
-}
+} */
 
 
 /* =====================================
@@ -101,7 +97,7 @@
     position: absolute;
     left: 0;
     right: 0;
-    top: 11px;
+    top: 0;
 
     width: 100%;
 
@@ -152,7 +148,7 @@
 #cashoutPop1,
 #cashoutPop2 {
     width: 100%;
-    height: 48px;
+    height: 49px;
     display: flex;
     border-radius: 30px;
     border: 0.6px solid #3D7A45;

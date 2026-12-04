@@ -322,7 +322,7 @@ body {
     left: 51%;
     transform: translate(-50%, -50%);
 
-    width: max(175px, 78cqh);
+    width: max(170px, 78cqh);
     height: auto;
 
     display: none;
@@ -743,14 +743,14 @@ body {
         max-width: none;
         flex-shrink: 0;
         align-self: center;
-        margin: 13px 0 0;
+        margin: 12px 0 0;
         left: auto;
         transform: none;
     }
 
     .progress-bottom-image img {
-        width: 60%;
-        margin: 9px auto 0;
+        width: 58%;
+        margin: 10px auto 0;
     }
     
      #multiplier {
@@ -759,8 +759,8 @@ body {
     }
 
     #flewAway {
-        font-size: 25px;
-        transform: translate(-50%, -50px);
+        font-size: 23px;
+        transform: translate(-50%, -45px);
     }
 
 }
@@ -804,14 +804,14 @@ body {
         max-width: none;
         flex-shrink: 0;
         align-self: center;
-        margin: 13px 0 0;
+        margin: 12px 0 0;
         left: auto;
         transform: none;
     }
 
     .progress-bottom-image img {
-        width: 60%;
-        margin: 9px auto 0;
+        width: 58%;
+        margin: 10px auto 0;
     }
     
      #multiplier {
@@ -820,8 +820,8 @@ body {
     }
 
     #flewAway {
-        font-size: 25px;
-        transform: translate(-50%, -50px);
+        font-size: 23px;
+        transform: translate(-50%, -45px);
     }
     
 
@@ -991,6 +991,9 @@ body {
         flex: 0 0 255px;
         height: 255px;
         min-height: 255px;
+    }
+    .progress-bottom-image img {
+        width: 55%;
     }
 
 
