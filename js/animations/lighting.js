@@ -76,8 +76,8 @@ draw() {
     const gapY = this.height * 0.0;
 
     // Available oval dimensions
-    const radiusX = (this.width - gapX * 2) / 2;
-    const radiusY = (this.height - gapY * 2) / 2;
+    const radiusX = (this.width - gapX * 2) / 2 ;
+    const radiusY = (this.height - gapY * 2) / 2 ;
 
 
     // ==============================
