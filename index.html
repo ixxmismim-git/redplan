@@ -10,6 +10,7 @@
 
     <!-- CSS FILES -->
     <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="css/previouse-history.css">
     <link rel="stylesheet" href="css/bet-1.css">
     <link rel="stylesheet" href="css/bet-2.css">
     <link rel="stylesheet" href="css/popup.css">
@@ -62,8 +63,57 @@
         <main id="main-layout">
 
             <!-- PREVIOUS HISTORY -->
-            <section id="previous-history">
-            </section>
+
+<section id="previous-history">
+
+    <!-- HISTORY TABS -->
+    <div id="history-tabs">
+        <div class="history-tab active" data-tab="all-bets">
+            All Bets
+        </div>
+
+        <div class="history-tab" data-tab="previous">
+            Previous
+        </div>
+
+        <div class="history-tab" data-tab="top">
+            Top
+        </div>
+    </div>
+
+
+    <!-- HISTORY CONTENT -->
+    <div id="history-content">
+
+    </div>
+
+
+    <!-- BOTTOM LOGO -->
+<div id="history-logo">
+
+    <!-- LEFT SIDE -->
+    <div id="history-logo-left">
+
+        <img src="assets/images/buttom-icon.svg" alt="Logo">
+
+        <span>Provably Fair Game</span>
+
+    </div>
+
+
+    <!-- RIGHT SIDE -->
+    <div id="history-logo-right">
+
+        <span>Powered by</span>
+
+        <img src="assets/images/sp-logo.svg" alt="Logo">
+
+    </div>
+
+</div>
+
+</section>
+
             <!-- ==============================
                  PLANE LAYOUT
             ============================== -->
@@ -665,6 +715,7 @@
     <script src="js/popup/cashout-popup.js"></script>
     <script src="js/bet-1.js"></script>
     <script src="js/bet-2.js"></script>
+    <script src="js/previouse-tab.js"></script>
     <script src="js/main.js"></script>
 
 </body>

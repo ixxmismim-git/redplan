@@ -1,3 +1,4 @@
+
 class LightingBackground {
 
     // ==============================
@@ -49,124 +50,123 @@ class LightingBackground {
     // DRAW LIGHTING EFFECT
     // ==============================
 
-    draw() {
-        const ctx = this.ctx;
+draw() {
 
-        ctx.clearRect(0, 0, this.width, this.height);
+    const ctx = this.ctx;
 
-        if (!this.isRunning) return;
+    ctx.clearRect(0, 0, this.width, this.height);
 
-        const centerX = this.width * 0.50;
-        const centerY = this.height * 0.50;
-        const radius = this.width * 0.43;
-        const { r, g, b } = this.nextColor;
-        
+    if (!this.isRunning) return;
 
-        const glow = ctx.createRadialGradient(
-            centerX,
-            centerY,
-            0,
-            centerX,
-            centerY,
-            radius
-        );
+    const { r, g, b } = this.nextColor;
 
-glow.addColorStop(
-    0.0,
-    `rgba(${r}, ${g}, ${b}, ${135 / 255})`
-);
+    // ==============================
+    // RESPONSIVE CENTER
+    // ==============================
 
-glow.addColorStop(
-    0.25,
-    `rgba(${r}, ${g}, ${b}, ${80 / 255})`
-);
+    const centerX = this.width * 0.5;
+    const centerY = this.height * 0.5;
 
-glow.addColorStop(
-    0.55,
-    `rgba(${r}, ${g}, ${b}, ${40 / 255})`
-);
 
-glow.addColorStop(
-    1.0,
-    "rgba(0, 0, 0, 0)"
-);
+    // ==============================
+    // PARENT GAP
+    // ==============================
 
-        ctx.save();
+    const gapX = this.width * 0.0;
+    const gapY = this.height * 0.0;
 
-        ctx.translate(centerX, centerY);
+    // Available oval dimensions
+    const radiusX = (this.width - gapX * 2) / 2;
+    const radiusY = (this.height - gapY * 2) / 2;
 
-        let scaleX = 1.2;
-        let scaleY;
 
-        if (this.width <= 499) {
-            scaleX = 1.4;
-            scaleY = .85;
-        } else if (this.width <= 640) {
-            scaleX = 1.25;
-            scaleY = 0.48;
-        } else if (this.width <= 750) {
-            scaleX = 1.25;
-            scaleY = 0.47;
-        } else if (this.width <= 992) {
-            scaleX = 1.25;
-            scaleY = 0.46;
-        } else {
-            scaleX = 1.2;
-            scaleY = 0.44;
-        }
+    // ==============================
+    // MAIN GLOW
+    // ==============================
 
-        ctx.scale(scaleX, scaleY);
+    const glow = ctx.createRadialGradient(
+        centerX,
+        centerY,
+        0,
+        centerX,
+        centerY,
+        radiusX
+    );
 
-        ctx.translate(-centerX, -centerY);
-        const outerGlow = ctx.createRadialGradient(
-    centerX,
-    centerY,
-    radius * 0.65,
-    centerX,
-    centerY,
-    radius * 1.15
-);
+    glow.addColorStop(0.0, `rgba(${r}, ${g}, ${b}, ${135 / 255})`);
+    glow.addColorStop(0.25, `rgba(${r}, ${g}, ${b}, ${80 / 255})`);
+    glow.addColorStop(0.55, `rgba(${r}, ${g}, ${b}, ${40 / 255})`);
+    glow.addColorStop(1.0, "rgba(0, 0, 0, 0)");
 
-outerGlow.addColorStop(
-    0.0,
-    `rgba(${r}, ${g}, ${b}, ${12 / 255})`
-);
 
-outerGlow.addColorStop(
-    1.0,
-    "rgba(0, 0, 0, 0)"
-);
+    // ==============================
+    // OUTER GLOW
+    // ==============================
 
-ctx.fillStyle = outerGlow;
+    const outerGlow = ctx.createRadialGradient(
+        centerX,
+        centerY,
+        radiusX * 0.65,
+        centerX,
+        centerY,
+        radiusX * 1.15
+    );
 
-ctx.beginPath();
+    outerGlow.addColorStop(
+        0.0,
+        `rgba(${r}, ${g}, ${b}, ${12 / 255})`
+    );
 
-ctx.arc(
-    centerX,
-    centerY,
-    radius * 1.15,
-    0,
-    Math.PI * 2
-);
+    outerGlow.addColorStop(1.0, "rgba(0, 0, 0, 0)");
 
-ctx.fill();
 
-        ctx.fillStyle = glow;
+    // ==============================
+    // RESPONSIVE OVAL
+    // ==============================
 
-        ctx.beginPath();
+    ctx.save();
 
-        ctx.arc(
-            centerX,
-            centerY,
-            radius,
-            0,
-            Math.PI * 2
-        );
+    ctx.translate(centerX, centerY);
 
-        ctx.fill();
+    ctx.scale(1, radiusY / radiusX);
 
-        ctx.restore();
-    }
+    ctx.translate(-centerX, -centerY);
+
+
+    // Outer Glow
+    ctx.fillStyle = outerGlow;
+
+    ctx.beginPath();
+
+    ctx.arc(
+        centerX,
+        centerY,
+        radiusX * 1.15,
+        0,
+        Math.PI * 2
+    );
+
+    ctx.fill();
+
+
+    // Main Glow
+    ctx.fillStyle = glow;
+
+    ctx.beginPath();
+
+    ctx.arc(
+        centerX,
+        centerY,
+        radiusX,
+        0,
+        Math.PI * 2
+    );
+
+    ctx.fill();
+
+    ctx.restore();
+}
+
 
 
     // ==============================
@@ -174,6 +174,7 @@ ctx.fill();
     // ==============================
 
     setGlowColor(r, g, b) {
+
         this.nextColor = { r, g, b };
 
         this.draw();
@@ -199,7 +200,7 @@ ctx.fill();
         } else {
 
             // 1.00x - 1.99x: Blue
-            this.setGlowColor(52, 180, 255);
+            this.setGlowColor(50, 180, 255);
 
         }
     }
@@ -210,6 +211,7 @@ ctx.fill();
     // ==============================
 
     startGlow() {
+
         this.isRunning = true;
 
         this.draw();
@@ -221,6 +223,7 @@ ctx.fill();
     // ==============================
 
     stopGlow() {
+
         this.isRunning = false;
 
         this.draw();

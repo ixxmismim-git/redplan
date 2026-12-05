@@ -1,0 +1,167 @@
+/* ==============================
+   PREVIOUS HISTORY
+============================== */
+
+
+/* ==============================
+   HISTORY TABS
+============================== */
+
+#history-tabs {
+    height: 32px;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+
+    background: #141516;
+    border-radius: 64px;
+    border: solid 4px #141516;
+
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+}
+
+
+/* ==============================
+   HISTORY TAB
+============================== */
+.history-tab {
+    flex-grow: 1;
+    width: 100%;
+    height: 100%;
+
+    text-align: center;
+    background: transparent;
+    border-radius: 32px;
+
+    border: none;
+    outline: none;
+    box-shadow: none;
+    padding: 0;
+
+    color: #a3a3a3;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: -.18px;
+
+    transition: background-color .25s ease-in, color .25s ease-in;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+    user-select: none;
+}
+
+/* ==============================
+   UNSELECTED TAB HOVER
+============================== */
+
+.history-tab:not(.active):hover {
+    color: red;
+    cursor: pointer;
+}
+
+
+/* ==============================
+   ACTIVE TAB
+============================== */
+
+.history-tab.active {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.12);
+    cursor: default;
+}
+
+
+/* ==============================
+   ACTIVE TAB HOVER
+============================== */
+
+.history-tab.active:hover {
+    color: #ffffff;
+    cursor: default;
+}
+
+
+
+
+
+
+
+
+/* ==============================
+   HISTORY CONTENT
+============================== */
+
+#history-content {
+    flex-grow: 1;
+    min-height: 0;
+    margin-top: 4px;
+    margin-bottom: 8px;
+}
+
+
+
+/* ==============================
+   HISTORY LOGO
+============================== */
+
+#history-logo {
+    margin-top: 4px;
+    width: calc(100% - 8px);
+    height: 15px;
+    margin: 0 4px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    background-color: #1b1c1d;
+    justify-content: space-between;
+}
+
+
+/* ==============================
+   LEFT & RIGHT
+============================== */
+
+#history-logo-left{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-left: 12px;
+}
+#history-logo-left img {
+    width: 11px;
+    height: 11px;
+}
+#history-logo-left span{
+    font-size: 10px;
+    margin-left: 6px;
+    color: #a3a3a3;
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 12px;
+    font-family: 'Inter', sans-serif;
+}
+
+#history-logo-right {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-right: 6px;
+}
+#history-logo-right img{
+    height: 9.5px;
+}
+
+
+#history-logo-right span{
+    color: #525252;
+    font-size: 10px;
+    font-weight: 500;
+    text-decoration: none;
+    margin-right: 2px;
+    font-family: 'Inter', sans-serif;
+}
